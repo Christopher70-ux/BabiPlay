@@ -1,0 +1,12 @@
+package com.babiplay.order;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface OrderRepository extends JpaRepository<CustomerOrder, Long> {
+
+    Page<CustomerOrder> findByStatus(OrderStatus status, Pageable pageable);
+
+    long countByStatus(OrderStatus status);
+}

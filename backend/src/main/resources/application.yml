@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: babiplay-api
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/babiplay?createDatabaseIfNotExist=true}
+    username: ${DB_USER:babiplay}
+    password: ${DB_PASSWORD:babiplay}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  port: ${PORT:8080}
+  # L'adresse du visiteur est transmise par le proxy (nginx).
+  forward-headers-strategy: native
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        same-site: lax
+        # À passer à true dès que le site est servi en HTTPS.
+        secure: ${COOKIE_SECURE:false}
+
+babiplay:
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    # Laissé vide, un mot de passe aléatoire est écrit dans les journaux au démarrage.
+    password: ${ADMIN_PASSWORD:}
+  # Remplit une base neuve avec des jeux et des services d'exemple.
+  demo-data: ${DEMO_DATA:true}
+  upload-dir: ${UPLOAD_DIR:uploads}

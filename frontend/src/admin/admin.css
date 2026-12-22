@@ -1,0 +1,212 @@
+.admin {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.admin > header {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: #0a2a3f;
+  color: #fff;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.admin .logo {
+  margin: 0;
+  padding-left: 10px;
+  text-decoration: none;
+}
+.admin nav,
+.compte {
+  display: grid;
+  gap: 4px;
+}
+.compte {
+  margin-top: auto;
+}
+.admin nav a,
+.compte > * {
+  min-height: 44px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+.admin nav a:hover,
+.admin nav a[aria-current],
+.compte > *:hover {
+  background: #1b4b68;
+}
+.pastille {
+  background: var(--jaune);
+  color: #0a2a3f;
+  border-radius: 99px;
+  padding: 0 9px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.admin > main {
+  padding: clamp(20px, 3.5vw, 44px);
+  max-width: 1120px;
+  width: 100%;
+}
+.admin h1 {
+  font-size: clamp(26px, 3vw, 36px);
+}
+.admin .bloc h2 {
+  font-size: 20px;
+  font-stretch: 100%;
+}
+.admin .tete {
+  align-items: center;
+  margin-bottom: 14px;
+}
+.bloc {
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(16px, 2.4vw, 26px);
+  margin-top: 20px;
+  display: grid;
+  gap: 14px;
+}
+.bloc .actes {
+  margin: 0;
+  align-items: center;
+}
+.danger {
+  color: light-dark(#b00020, #ffb3b3);
+}
+.etat {
+  display: inline-block;
+  background: light-dark(#e4eaee, #29536d);
+  border-radius: 4px;
+  padding: 1px 8px;
+  font-size: 14px;
+  font-weight: 700;
+  font-stretch: 100%;
+}
+.etat.orange { background: var(--orange); color: #0a2a3f; }
+.etat.bleu { background: #0a56c2; color: #fff; }
+.etat.vert { background: #0f6b45; color: #fff; }
+.etat.rouge { background: #b00020; color: #fff; }
+
+/* tableau de bord */
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.chiffres a {
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 18px;
+  text-decoration: none;
+  line-height: 1.3;
+}
+.chiffres a:hover { text-decoration: underline; }
+.chiffres b { display: block; font-size: 38px; font-weight: 900; line-height: 1.1; }
+.a-faire { background: var(--jaune); border: 0; color: #0a2a3f; justify-items: start; }
+.a-faire ul { margin: 0; padding-left: 20px; }
+.a-faire .btn { background: #0a2a3f; color: #fff; }
+.admin table { width: 100%; border-collapse: collapse; }
+.admin th, .admin td { text-align: left; padding: 10px 8px 10px 0; border-bottom: 1px solid var(--line); }
+.admin th { font-size: 14px; color: var(--soft); }
+.admin .nb { text-align: right; padding-right: 0; }
+
+/* jeux */
+.liste-jeux, .offres, .commande ul { list-style: none; margin: 0; padding: 0; }
+.liste-jeux > li {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.liste-jeux .cover { display: block; width: 52px; border-radius: 3px; }
+.liste-jeux h2 a { display: inline-block; padding: 6px 0; }
+.offres b { display: inline-block; min-width: 38px; }
+.colonnes { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 0 20px; align-items: start; }
+.jaquette .cover { width: 100%; max-width: 230px; border-radius: 4px; justify-self: center; }
+.deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.nom-ordre { display: grid; grid-template-columns: minmax(0, 1fr) 90px; gap: 14px; align-items: start; }
+.admin fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 4px 0 0; }
+.admin fieldset legend { float: left; width: 100%; padding: 0; }
+.admin fieldset .trois { clear: both; padding-bottom: 8px; }
+.admin input[type='color'] { padding: 4px; cursor: pointer; }
+.barre {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding: 14px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+}
+.barre .err { width: 100%; }
+.barre .danger { margin-left: auto; }
+
+/* commandes */
+.filtre-statut { margin-top: 16px; }
+.commande .tete { margin: 0; }
+.commande ul li { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; }
+.commande .somme { font-weight: 800; border-top: 1px solid var(--line); margin-top: 6px; padding-top: 8px; }
+.commande .note { margin-top: 8px; color: var(--soft); }
+.pages { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 24px; }
+.reglages { max-width: 640px; }
+
+/* connexion */
+.connexion {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  padding: 20px;
+}
+.connexion form {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 32px;
+  width: min(100%, 400px);
+  display: grid;
+  gap: 16px;
+}
+
+@media (max-width: 860px) {
+  .admin { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .admin > header {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 8px 12px;
+  }
+  .admin nav { order: 3; width: 100%; display: flex; overflow-x: auto; }
+  .admin nav a { flex: none; padding: 0 10px; gap: 6px; white-space: nowrap; }
+  .compte { margin: 0 0 0 auto; display: flex; }
+  .compte > * { flex: none; padding: 0 6px; font-size: 14px; }
+  .admin .logo { padding-left: 0; font-size: 19px; }
+  .colonnes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .commande .deux, .chiffres { grid-template-columns: minmax(0, 1fr); }
+  .chiffres a { display: flex; align-items: center; gap: 14px; padding: 12px 18px; }
+  .liste-jeux > li { grid-template-columns: 52px minmax(0, 1fr); }
+  .liste-jeux .offres { grid-column: 2; }
+}
